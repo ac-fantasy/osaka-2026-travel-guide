@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
+<title>2026 關西冬日之旅｜神戶・大阪・京都・和歌山 10日手札</title>
+<style>
+  :root {
+    --bg: #F8F5EE;
+    --card: #FFFFFF;
+    --card-soft: #F2ECE0;
+    --indigo: #1E3A5F;
+    --indigo-light: #2E5280;
+    --amber: #D97724;
+    --amber-soft: #FDF1E6;
+    --pine: #2D6A4F;
+    --pine-soft: #E8F3EE;
+    --text: #22252A;
+    --muted: #646B73;
+    --border: #E2DACB;
+    --shadow: 0 4px 16px rgba(30, 58, 95, 0.06);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    padding-bottom: 64px;
+  }
+  header {
+    background: linear-gradient(135deg, #183152 0%, #274B7A 100%);
+    color: #fff;
+    padding: 28px 20px 24px;
+    border-bottom: 4px solid var(--amber);
+  }
+  .container { max-width: 1024px; margin: 0 auto; padding: 0 16px; }
+  .header-top {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 16px;
+  }
+  .badge {
+    display: inline-block; background: rgba(255,255,255,0.16); padding: 4px 12px;
+    border-radius: 999px; font-size: 13px; letter-spacing: 0.5px; margin-bottom: 8px;
+  }
+  h1 { font-size: 26px; font-weight: 700; letter-spacing: 0.5px; }
+  .subtitle { color: #DCE6F2; font-size: 14px; margin-top: 4px; }
+  .controls-bar {
+    display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 16px;
+  }
+  .memo-btn {
+    background: var(--amber); color: #fff; border: none; padding: 8px 16px;
+    border-radius: 10px; font-size: 13px; font-weight: 600; cursor: pointer;
+  }
+  .memo-drawer {
+    display: none; background: #fff; color: var(--text); border-radius: 14px;
+    padding: 18px; margin-top: 16px; box-shadow: var(--shadow);
+  }
+  .memo-drawer.open { display: block; }
+  .memo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+  .memo-box { background: var(--bg); padding: 12px 14px; border-radius: 10px; border: 1px solid var(--border); }
+  .memo-box h4 { color: var(--indigo); font-size: 14px; margin-bottom: 6px; }
+  .memo-box ul { padding-left: 18px; font-size: 13px; color: #3A3F45; }
+
+  nav.main-tabs {
+    position: sticky; top: 0; z-index: 50; background: rgba(248, 245, 238, 0.95);
+    backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); padding: 10px 0;
+  }
+  .tabs-wrap { display: flex; gap: 8px; overflow-x: auto; }
+  .tab-btn {
+    border: 1px solid var(--border); background: #fff; color: var(--text);
+    padding: 9px 16px; border-radius: 999px; font-size: 14px; font-weight: 600;
+    cursor: pointer; white-space: nowrap; transition: 0.2s;
+  }
+  .tab-btn.active { background: var(--indigo); color: #fff; border-color: var(--indigo); }
+
+  .section { display: none; margin-top: 22px; }
+  .section.active { display: block; }
+
+  .day-pills {
+    display: flex; gap: 8px; overflow-x: auto; padding-bottom: 10px; margin-bottom: 16px;
+  }
+  .day-pill {
+    border: 1px solid var(--border); background: #fff; padding: 7px 14px;
+    border-radius: 10px; font-size: 13px; cursor: pointer; white-space: nowrap; font-weight: 600;
+  }
+  .day-pill.active { background: var(--amber); color: #fff; border-color: var(--amber); }
+
+  .day-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+    padding: 20px; margin-bottom: 18px; box-shadow: var(--shadow);
+  }
+  .day-header {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+    border-bottom: 1px dashed var(--border); padding-bottom: 12px; margin-bottom: 14px; gap: 12px;
+  }
+  .day-header-left {
+    display: flex; align-items: center; gap: 14px;
+  }
+  /* 依附圖樣式設計的日曆日期徽章 */
+  .cal-badge {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    min-width: 58px; padding: 6px 10px; border-radius: 10px;
+    background: #FFFDF9; border: 1.5px solid #8FA8A3;
+    box-shadow: 0 2px 6px rgba(30, 58, 95, 0.05); line-height: 1.1;
+  }
+  .cal-month {
+    font-size: 11px; font-weight: 700; letter-spacing: 1.4px;
+    color: #B24C24; text-transform: uppercase; margin-bottom: 2px;
+  }
+  .cal-day {
+    font-size: 24px; font-weight: 500; color: #B24C24;
+    font-family: Georgia, "Times New Roman", serif;
+  }
+  .day-title-group { display: flex; flex-direction: column; }
+  .day-sub { font-size: 13px; color: var(--muted); font-weight: 600; margin-bottom: 2px; }
+  .day-title { font-size: 19px; font-weight: 700; color: var(--indigo); }
+
+  .hotel-tag {
+    background: var(--pine-soft); color: var(--pine); padding: 4px 12px;
+    border-radius: 999px; font-size: 13px; font-weight: 600;
+  }
+  .slot-row {
+    display: grid; grid-template-columns: 64px 1fr; gap: 12px; padding: 10px 0;
+    border-bottom: 1px solid #F3EFE6;
+  }
+  .slot-row:last-child { border-bottom: none; }
+  .slot-badge {
+    background: var(--card-soft); color: var(--indigo); font-weight: 700; font-size: 13px;
+    border-radius: 8px; text-align: center; padding: 4px 0; height: fit-content;
+  }
+  .route-text { font-size: 15px; font-weight: 600; color: var(--text); }
+  .note-text { font-size: 13px; color: var(--amber); margin-top: 4px; font-weight: 500; }
+  .ticket-chip {
+    display: inline-block; background: var(--amber-soft); color: #9C4E0C;
+    font-size: 12px; padding: 2px 8px; border-radius: 6px; margin-top: 5px; margin-right: 6px;
+  }
+
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+  .card {
+    background: #fff; border: 1px solid var(--border); border-radius: 16px;
+    padding: 18px; box-shadow: var(--shadow); margin-bottom: 16px;
+  }
+  .card h3 { color: var(--indigo); font-size: 17px; margin-bottom: 10px; }
+  .temp-pill {
+    display: inline-block; background: #EBF3FA; color: var(--indigo);
+    font-weight: 700; font-size: 13px; padding: 3px 10px; border-radius: 999px; margin-bottom: 8px;
+  }
+  .wear-box {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px;
+  }
+  .wear-col { background: var(--bg); padding: 10px 12px; border-radius: 10px; font-size: 13px; }
+  .wear-col strong { display: block; color: var(--indigo); margin-bottom: 4px; }
+
+  .checklist label {
+    display: flex; align-items: center; gap: 8px; padding: 6px 0; font-size: 14px; cursor: pointer;
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; }
+  th { background: var(--card-soft); color: var(--indigo); font-weight: 700; }
+
+  .flow-chain { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 12px 0; }
+  .flow-node {
+    background: var(--bg); border: 1px solid var(--border); padding: 6px 12px;
+    border-radius: 10px; font-size: 13px; font-weight: 600;
+  }
+  .flow-node.start { background: #EBF3FA; border-color: #B8D0E8; color: var(--indigo); }
+  .flow-node.hotel { background: var(--pine-soft); border-color: #B7DEC9; color: var(--pine); }
+  .flow-arrow { color: var(--amber); font-weight: 700; }
+  .map-link {
+    display: inline-block; margin-top: 8px; font-size: 13px; color: var(--indigo);
+    text-decoration: none; font-weight: 600; background: #EBF3FA; padding: 6px 12px; border-radius: 8px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <div class="header-top">
+      <div>
+        <div class="badge">2026.12.23 (三) — 2027.01.01 (五) ・ 10天9夜</div>
+        <h1>關西冬日家庭手札｜神戶・大阪・京都・和歌山</h1>
+        <p class="subtitle">鐵道周遊 × 南紀自駕 × 跨年煙火</p>
+      </div>
+    </div>
+    <div class="controls-bar">
+      <button class="memo-btn" id="toggleMemo">🎟️ 票券、自駕與住宿備忘</button>
+    </div>
+
+    <div class="memo-drawer" id="memoDrawer">
+      <div class="memo-grid">
+        <div class="memo-box">
+          <h4>🎟️ 預估票券與自駕總覽</h4>
+          <ul>
+            <li>麵包超人博物館：¥2,000 / 人（共 ¥4,000）</li>
+            <li>布引香草園＋纜車：成人 ¥3,300 / 兒童 ¥1,650</li>
+            <li>摩耶山纜車來回：成人 ¥1,560（共 ¥3,120）</li>
+            <li>Osaka Sky Vista：成人 ¥2,000 / 兒童 ¥1,000</li>
+            <li>和歌山城：成人 ¥410（公園外圍免費）</li>
+            <li>冒險大世界：成人 ¥5,300 / 兒童 ¥3,300</li>
+            <li>自駕租車 (12/29–1/1)：¥30,420｜eSIM 10日：$786/人</li>
+          </ul>
+        </div>
+        <div class="memo-box">
+          <h4>🏨 9晚住宿清單</h4>
+          <ul>
+            <li>12/23–12/24：神戶美利堅公園東方酒店（¥56,304）</li>
+            <li>12/25–12/27：住一新今宮 3（$9,250 已預付 ✅）</li>
+            <li>12/28：和歌山格蘭比亞酒店（¥14,000）</li>
+            <li>12/29：TAOYA那智勝浦（¥99,684）</li>
+            <li>12/30：白浜の宿 醍醐（$6,892 已預付 ✅）</li>
+            <li>12/31：和歌山格蘭比亞酒店（¥19,700）</li>
+          </ul>
+        </div>
+        <div class="memo-box">
+          <h4>🛍️ 日本採買清單</h4>
+          <ul>
+            <li>生活小物：汽車清潔用品</li>
+            <li>藥妝店：魚油、綜合保健食品、膠原蛋白</li>
+            <li>兒童衣物：冬日外套、內搭保暖衣</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="main-tabs">
+  <div class="container tabs-wrap">
+    <button class="tab-btn active" data-tab="itinerary">📅 每日行程（精簡）</button>
+    <button class="tab-btn" data-tab="weather">🧥 天氣衣物（預報及穿搭）</button>
+    <button class="tab-btn" data-tab="transit">🚇 地鐵交通資訊（含票價）</button>
+    <button class="tab-btn" data-tab="overview">🗺️ 行程總覽（全路線）</button>
+  </div>
+</nav>
+
+<main class="container">
+  <!-- 1. 每日行程 -->
+  <section class="section active" id="sec-itinerary">
+    <div class="day-pills" id="dayPills"></div>
+    <div id="itineraryList"></div>
+  </section>
+
+  <!-- 2. 天氣衣物 -->
+  <section class="section" id="sec-weather">
+    <div class="grid-2" id="weatherZones"></div>
+    <div class="card">
+      <h3>🎒 冬日配件與保暖小物檢查清單</h3>
+      <div class="checklist" id="gearChecklist"></div>
+    </div>
+    <div id="dailyWearList"></div>
+  </section>
+
+  <!-- 3. 地鐵交通 -->
+  <section class="section" id="sec-transit">
+    <div class="card">
+      <h3>🚃 Day 1 – Day 6 大眾運輸與票價參考</h3>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>天數</th>
+              <th>主要移動區間</th>
+              <th>建議搭乘路線</th>
+              <th>參考票價（成人 / 兒童）</th>
+            </tr>
+          </thead>
+          <tbody id="transitTable"></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="card">
+      <h3>🚗 Day 7 – Day 10 南紀和歌山自駕資訊</h3>
+      <ul style="padding-left:20px; font-size:14px; line-height:1.8;">
+        <li><strong>取車地點：</strong>12/29 早上 Nippon Rent-a-Car JR Wakayama Station（和歌山站前）</li>
+        <li><strong>租金費用：</strong>4日合計 ¥30,420（建議加購 NOC 營業損失補償與 ETC 卡）</li>
+        <li><strong>高速公路：</strong>阪和自動車道・紀勢自動車道（白濱～周參見南段免費區間，過路費約 ¥1,500–¥2,500）</li>
+        <li><strong>停車提醒：</strong>千疊敷、三段壁、橋杭岩、大門坂多為免費停車場；白良濱與那智山周邊停車場約 ¥500–¥1,000/次。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 4. 行程總覽 -->
+  <section class="section" id="sec-overview">
+    <div class="day-pills" id="overviewPills"></div>
+    <div id="overviewList"></div>
+  </section>
+</main>
+
+<script>
+const tripData = [
+  {
+    day: "Day 1", month: "DEC", dayNum: "23", weekday: "三", region: "神戶", zone: "kobe",
+    hotel: "神戶美利堅公園東方酒店",
+    slots: [
+      { time: "下午", route: "09:40起飛✈️ (07:40前到桃機T1) ► 13:10抵達關西機場 ► 飯店 check in ► 元町商店街", note: "建議搭乘神戶高速船或利木津巴士前往三宮，再轉接駁車至飯店。" },
+      { time: "晚上", route: "神戶臨海樂園 umie（聖誕市集） ► 飯店休息", note: "聖誕市集營業至 21:00，港邊海風較強。" }
+    ],
+    adultWear: "發熱衣＋針織毛衣＋防風長版羽絨外套、長褲、好走運動鞋",
+    kidWear: "保暖內搭衣＋刷毛大學T＋連帽防風羽絨外套、毛帽、防滑球鞋",
+    flow: ["桃園機場 T1", "關西機場 KIX", "神戶美利堅公園東方酒店(放行李)", "元町商店街", "神戶臨海樂園 umie 聖誕市集", "神戶美利堅公園東方酒店"],
+    mapQuery: "https://www.google.com/maps/dir/Kansai+International+Airport/Kobe+Meriken+Park+Oriental+Hotel/Motomachi+Shopping+Street+Kobe/Kobe+Harborland+umie/Kobe+Meriken+Park+Oriental+Hotel"
+  },
+  {
+    day: "Day 2", month: "DEC", dayNum: "24", weekday: "四", region: "神戶", zone: "kobe",
+    hotel: "神戶美利堅公園東方酒店",
+    slots: [
+      { time: "早上", route: "麵包超人兒童博物館 ► 北野異人館", note: "麵包超人 10:00 營業；北野異人館約 09:00–17:00", tickets: ["麵包超人 ¥2,000/人"] },
+      { time: "下午", route: "KITANO Cafe CREDO（午餐） ► 摩耶山", note: "KITANO 營業至 18:00；摩耶山末班返程纜車 17:30（務必留意時間）", tickets: ["摩耶山纜車 成人¥1,560"] },
+      { time: "晚上", route: "布引香草園（聖誕市集） ► 飯店休息", note: "布引香草園夜間延長開放至 20:00，山頂氣溫低", tickets: ["香草園＋纜車 成人¥3,300 / 兒童¥1,650"] }
+    ],
+    adultWear: "厚發熱衣＋高領毛衣＋厚羽絨外套、圍巾、手套（摩耶山與香草園夜晚極冷）",
+    kidWear: "加絨內搭＋刷毛外套＋厚羽絨、毛帽、圍脖、暖暖包（放口袋）",
+    flow: ["神戶美利堅公園東方酒店", "神戶麵包超人兒童博物館", "北野異人館街", "KITANO Cafe CREDO", "摩耶山掬星台", "神戶布引香草園", "神戶美利堅公園東方酒店"],
+    mapQuery: "https://www.google.com/maps/dir/Kobe+Meriken+Park+Oriental+Hotel/Kobe+Anpanman+Children's+Museum+%26+Mall/Kitano+Ijinkan-gai/Maya+Cable+Station/Kobe+Nunobiki+Herb+Gardens/Kobe+Meriken+Park+Oriental+Hotel"
+  },
+  {
+    day: "Day 3", month: "DEC", dayNum: "25", weekday: "五", region: "大阪", zone: "keihan",
+    hotel: "住一新今宮 3",
+    slots: [
+      { time: "早上", route: "美利堅公園 (BE KOBE) ► 移動至大阪飯店 check in ► 大阪寶可夢中心（大丸梅田）", note: "退房後搭阪神／JR 前往大阪" },
+      { time: "下午", route: "Osaka Sky Vista（觀光巴士） ► 淀屋橋 ► 中央公會堂", note: "淀屋橋 16:30 等御堂筋點燈；中央公會堂 17:30 光雕秀", tickets: ["Sky Vista 成人¥2,000 / 兒童¥1,000"] },
+      { time: "晚上", route: "光之市集（なにわ橋） ► 返回住一新今宮 3", note: "光之市集 16:00–22:00（河畔拍照、吃點心）" }
+    ],
+    adultWear: "發熱衣＋大學T或毛衣＋中長版大衣／羽絨（雙層觀光巴士吹風需戴帽）",
+    kidWear: "內搭衣＋刷毛上衣＋防風羽絨外套、毛帽（敞篷巴士風大）",
+    flow: ["神戶美利堅公園東方酒店", "美利堅公園 BE KOBE", "住一新今宮 3(寄放行李)", "大阪寶可夢中心(大丸梅田)", "JR大阪站 Osaka Sky Vista", "淀屋橋・大阪市中央公會堂", "中之島光之市集", "住一新今宮 3"],
+    mapQuery: "https://www.google.com/maps/dir/Kobe+Meriken+Park+Oriental+Hotel/BE+KOBE/Shin-Imamiya+Station/Pokemon+Center+Osaka/Yodoyabashi+Station/Osaka+City+Central+Public+Hall/Shin-Imamiya+Station"
+  },
+  {
+    day: "Day 4", month: "DEC", dayNum: "26", weekday: "六", region: "宇治 & 大阪", zone: "keihan",
+    hotel: "住一新今宮 3",
+    slots: [
+      { time: "早上", route: "住一新今宮 3 出發 ► 宇治平等院表參道", note: "表參道店家多為 10:00–17:00 營業，可品嚐抹茶甜點" },
+      { time: "下午", route: "返回大阪 ► 通天閣 ► 新世界商店街", note: "通天閣 09:00–21:45；新世界商店街 10:00–22:00" },
+      { time: "晚上", route: "阿倍野 HARUKAS 300 展望台 ► 返回住一新今宮 3", note: "欣賞大阪夜景" }
+    ],
+    adultWear: "洋蔥式穿搭：發熱衣＋毛衣＋好穿脫外套（室內商場與展望台暖氣強）",
+    kidWear: "薄長袖發熱衣＋針織衫＋輕暖羽絨外套、舒適運動鞋",
+    flow: ["住一新今宮 3", "宇治平等院表參道", "通天閣", "新世界商店街", "阿倍野 HARUKAS", "住一新今宮 3"],
+    mapQuery: "https://www.google.com/maps/dir/Shin-Imamiya+Station/Byodoin+Omotesando/Tsutenkaku/Shinsekai+Market/Abeno+Harukas/Shin-Imamiya+Station"
+  },
+  {
+    day: "Day 5", month: "DEC", dayNum: "27", weekday: "日", region: "京都 & 大阪", zone: "keihan",
+    hotel: "住一新今宮 3",
+    slots: [
+      { time: "早上", route: "住一新今宮 3 出發 ► 嵐山渡月橋 ► 嵐山竹林小徑", note: "嵐山晨間較涼，建議早點出門避開人潮" },
+      { time: "下午", route: "京都寶可夢中心 ► 心齋橋（大阪寶可夢中心 DX）", note: "備註提醒：若搭乘夜間觀光巴士 18:00 JR大阪站發車（17:50前集合）" },
+      { time: "晚上", route: "MEGA 唐吉訶德 新世界店 ► 返回住一新今宮 3", note: "MEGA 新世界營業至 05:00，適合補齊藥妝與小物" }
+    ],
+    adultWear: "發熱衣＋厚針織＋防風外套、圍巾（嵐山河畔體感較市區低 2–3°C）",
+    kidWear: "保暖內搭＋刷毛長袖＋羽絨外套、毛帽、好走球鞋",
+    flow: ["住一新今宮 3", "嵐山渡月橋", "嵐山竹林小徑", "京都寶可夢中心", "心齋橋 大阪寶可夢中心DX", "MEGA唐吉訶德 新世界店", "住一新今宮 3"],
+    mapQuery: "https://www.google.com/maps/dir/Shin-Imamiya+Station/Togetsukyo+Bridge/Arashiyama+Bamboo+Forest/Pokemon+Center+Kyoto/Pokemon+Center+Osaka+DX/MEGA+Don+Quijote+Shinsekai/Shin-Imamiya+Station"
+  },
+  {
+    day: "Day 6", month: "DEC", dayNum: "28", weekday: "一", region: "和歌山", zone: "wakayama",
+    hotel: "和歌山格蘭比亞酒店",
+    slots: [
+      { time: "早上", route: "新今宮搭南海電鐵/JR ► 和歌山格蘭比亞酒店寄放行李 ► 和歌山城", note: "和歌山城天守閣 09:00–17:30（公園外圍免費）", tickets: ["和歌山城 成人¥410"] },
+      { time: "下午", route: "雜賀崎漁港（Suhanef 14-1 咖啡）", note: "Suhanef 14-1 營業至 23:00，日落海景極美" },
+      { time: "晚上", route: "返回和歌山站周邊晚餐 ► 入住和歌山格蘭比亞酒店", note: "隔日早上於 JR 和歌山站取車" }
+    ],
+    adultWear: "發熱衣＋毛衣＋防風大衣（雜賀崎漁港傍晚海風較涼）",
+    kidWear: "內搭衣＋厚棉T＋防風連帽外套、長褲",
+    flow: ["住一新今宮 3", "和歌山格蘭比亞酒店", "和歌山城", "雜賀崎 Suhanef 14-1", "和歌山格蘭比亞酒店"],
+    mapQuery: "https://www.google.com/maps/dir/Shin-Imamiya+Station/Hotel+Granvia+Wakayama/Wakayama+Castle/Saikazaki/Hotel+Granvia+Wakayama"
+  },
+  {
+    day: "Day 7", month: "DEC", dayNum: "29", weekday: "二", region: "和歌山（自駕）", zone: "wakayama",
+    hotel: "TAOYA那智勝浦",
+    slots: [
+      { time: "早上", route: "JR和歌山站 Nippon Rent-a-Car 取車 ► 千疊敷 ► 三段壁 ► 円月島", note: "沿紀勢自動車道南下白濱海岸線", tickets: ["自駕租車 4日¥30,420"] },
+      { time: "下午", route: "橋杭岩 ► 白良濱海灘", note: "視車程順序可先逛白良濱海灘再沿國道42號往串本橋杭岩至那智勝浦" },
+      { time: "晚上", route: "入住 TAOYA 那智勝浦（溫泉一泊二食）", note: "享受海景露天溫泉與晚餐" }
+    ],
+    adultWear: "輕便毛衣＋防風羽絨外套（海蝕平台海風大，穿抓地力佳的平底鞋）",
+    kidWear: "發熱內搭＋刷毛衛衣＋防風外套、防滑運動鞋（岩石區牽好小朋友）",
+    flow: ["Nippon Rent-a-Car JR和歌山站", "千疊敷", "三段壁", "円月島", "白良濱海灘", "橋杭岩", "TAOYA那智勝浦"],
+    mapQuery: "https://www.google.com/maps/dir/JR+Wakayama+Station/Senjojiki/Sandanbeki+Cliffs/Engetsu+Island/Shirarahama+Beach/Hashigui-iwa+Rocks/TAOYA+Nachikatsuura"
+  },
+  {
+    day: "Day 8", month: "DEC", dayNum: "30", weekday: "三", region: "和歌山（自駕）", zone: "wakayama",
+    hotel: "白浜の宿 醍醐",
+    slots: [
+      { time: "早上", route: "TAOYA那智勝浦出發 ► 熊野古道（大門坂 & 青岸渡寺）", note: "古道石階較多，建議穿著好走的運動鞋" },
+      { time: "下午", route: "熊野那智大社 & 那智瀑布 ► 驅車返回白濱", note: "瀑布水氣涼爽，拍照注意路面濕滑" },
+      { time: "晚上", route: "入住 白浜の宿 醍醐", note: "白濱溫泉鄉放鬆休息" }
+    ],
+    adultWear: "吸濕排汗發熱衣＋針織衫＋輕量防風羽絨外套、防滑健行/運動鞋",
+    kidWear: "排汗內搭＋厚長袖＋輕羽絨外套、防滑球鞋（走石階方便活動）",
+    flow: ["TAOYA那智勝浦", "熊野古道 大門坂", "青岸渡寺", "熊野那智大社", "那智瀑布", "白浜の宿 醍醐"],
+    mapQuery: "https://www.google.com/maps/dir/TAOYA+Nachikatsuura/Daimonzaka/Seiganto-ji+Temple/Kumano+Nachi+Taisha/Nachi+Falls/Shirahama+no+Yado+Daigo"
+  },
+  {
+    day: "Day 9", month: "DEC", dayNum: "31", weekday: "四", region: "和歌山（跨年）", zone: "wakayama",
+    hotel: "和歌山格蘭比亞酒店",
+    slots: [
+      { time: "早上", route: "白浜の宿 醍醐出發 ► 動物遊樂園 冒險大世界", note: "營業時間 10:00–17:00，看熊貓與海洋動物表演", tickets: ["冒險大世界 成人¥5,300 / 兒童¥3,300"] },
+      { time: "下午", route: "北上前往 和歌山遊艇城（Porto Europa）", note: "一般時段 10:00–17:00，歐風港灣園區拍照" },
+      { time: "晚上", route: "和歌山遊艇城跨年煙火活動 ► 返回和歌山格蘭比亞酒店", note: "跨年夜晚海邊氣溫低，務必備齊暖暖包與毛帽" }
+    ],
+    adultWear: "厚發熱衣＋毛衣＋長版厚羽絨外套、圍巾、手套、毛帽",
+    kidWear: "厚保暖內搭＋刷毛衣＋厚羽絨外套、毛帽、圍脖、暖暖包",
+    flow: ["白浜の宿 醍醐", "冒險大世界 Adventure World", "和歌山遊艇城 Marina City", "和歌山格蘭比亞酒店"],
+    mapQuery: "https://www.google.com/maps/dir/Shirahama+no+Yado+Daigo/Adventure+World+Wakayama/Wakayama+Marina+City/Hotel+Granvia+Wakayama"
+  },
+  {
+    day: "Day 10", month: "JAN", dayNum: "01", weekday: "五", region: "Happy Ending", zone: "keihan",
+    hotel: "溫暖的家 🇹🇼",
+    slots: [
+      { time: "早上", route: "整理行李退房 ► JR和歌山站還車", note: "預留 30 分鐘辦理還車與檢查" },
+      { time: "下午", route: "前往關西機場 (11:55前抵達) ► 14:55起飛✈️ ► 17:15抵達桃園機場 T1 ► 回家", note: "1/1 新年假期建議提早出門以免塞車" }
+    ],
+    adultWear: "方便穿脫的針織衫＋大衣（上機後可收納外套）",
+    kidWear: "舒適棉質長袖＋輕羽絨外套（方便機上休息）",
+    flow: ["和歌山格蘭比亞酒店", "Nippon Rent-a-Car JR和歌山站還車", "關西機場 KIX", "桃園機場 T1"],
+    mapQuery: "https://www.google.com/maps/dir/Hotel+Granvia+Wakayama/JR+Wakayama+Station/Kansai+International+Airport"
+  }
+];
+
+function calBadgeHTML(d) {
+  return `
+    <div class="cal-badge" aria-label="${d.month} ${d.dayNum}">
+      <span class="cal-month">${d.month}</span>
+      <span class="cal-day">${d.dayNum}</span>
+    </div>
+  `;
+}
+
+const zones = [
+  { id: "kobe", title: "🏔️ 神戶港邊與摩耶山（Day 1–2）", temp: "白天 7–10°C ｜ 夜間山頂 0–3°C", desc: "港邊與六甲／摩耶山區日夜溫差大，傍晚纜車上山體感接近零度，防風外套與帽子必備。" },
+  { id: "keihan", title: "🏙️ 大阪・京都・宇治市區（Day 3–5, 10）", temp: "白天 8–11°C ｜ 夜間 3–5°C", desc: "都市區室內與電車暖氣強，推薦「洋蔥式穿法」方便穿脫；嵐山河畔與敞篷巴士風較大。" },
+  { id: "wakayama", title: "🌊 和歌山南紀海岸與那智山（Day 6–9）", temp: "白天 9–13°C ｜ 夜間海邊 4–6°C", desc: "南紀白濱陽光充足較溫暖，但海蝕平台與跨年海邊煙火風強，需兼顧防風與防滑鞋款。" }
+];
+
+const gears = [
+  "發熱衣（成人與兒童各 3–4 件替換）",
+  "防風連帽羽絨外套（應對摩耶山與港邊海風）",
+  "毛帽、圍巾／兒童圍脖、觸控手套",
+  "貼式與手握式暖暖包（跨年與山區夜景必備）",
+  "高保濕護唇膏、乳液（日本冬季空氣乾燥）",
+  "止滑好走的運動鞋（嵐山竹林、熊野古道石階）",
+  "摺疊雨傘（山區與海邊偶有陣雨）"
+];
+
+const transits = [
+  { day: "Day 1", route: "關西機場 ➔ 神戶三宮 ➔ 飯店", line: "神戶高速船 Bay Shuttle（海上アクセスターミナル）＋接駁巴士／計程車", price: "船票 成人 ¥1,880 / 兒童 ¥940（外國旅客常有優惠價）" },
+  { day: "Day 2", route: "三宮 ➔ 麵包超人 ➔ 北野 ➔ 摩耶山 ➔ 香草園", line: "神戶市營巴士 18 系統＋摩耶 View Line 纜車＋神戶布引索道", price: "巴士 ¥230 / 兒童 ¥120｜纜車套票見備忘" },
+  { day: "Day 3", route: "神戶元町/三宮 ➔ 大阪新今宮 ➔ 梅田/淀屋橋", line: "阪神本線／JR神戶線 ➔ 大阪環狀線 ➔ Osaka Metro 御堂筋線", price: "神戶→大阪 約 ¥410–¥420 / 兒童 ¥210｜地鐵 ¥190–¥240" },
+  { day: "Day 4", route: "新今宮 ➔ 京阪宇治 ➔ 通天閣/天王寺", line: "Osaka Metro 堺筋線／御堂筋線 ➔ 京阪本線（中書島轉宇治線）", price: "單程約 ¥640–¥720 / 兒童 ¥320–¥360" },
+  { day: "Day 5", route: "新今宮 ➔ 京都嵐山 ➔ 河原町 ➔ 心齋橋", line: "JR／阪急電鐵（桂站轉嵐山線）➔ 阪急京都線 ➔ 御堂筋線", price: "單程約 ¥650–¥780 / 兒童 ¥330–¥390" },
+  { day: "Day 6", route: "新今宮 ➔ 和歌山站 ➔ 和歌山城/雜賀崎", line: "南海電鐵特急／JR阪和線 ➔ 和歌山巴士（雜賀崎循環線）", price: "南海/JR 約 ¥920–¥970 / 兒童 ¥460–¥490" }
+];
+
+let selectedDay = "ALL";
+function renderItinerary() {
+  const pills = document.getElementById("dayPills");
+  pills.innerHTML = `<button class="day-pill ${selectedDay === 'ALL' ? 'active' : ''}" onclick="setDay('ALL')">全部 10 天</button>` +
+    tripData.map(d => `<button class="day-pill ${selectedDay === d.day ? 'active' : ''}" onclick="setDay('${d.day}')">${d.day} (${d.region})</button>`).join("");
+
+  const list = document.getElementById("itineraryList");
+  const filtered = selectedDay === "ALL" ? tripData : tripData.filter(d => d.day === selectedDay);
+  list.innerHTML = filtered.map(d => `
+    <div class="day-card">
+      <div class="day-header">
+        <div class="day-header-left">
+          ${calBadgeHTML(d)}
+          <div class="day-title-group">
+            <span class="day-sub">${d.day} ・ 週${d.weekday}</span>
+            <div class="day-title">【${d.region}】</div>
+          </div>
+        </div>
+        <div class="hotel-tag">🏨 ${d.hotel}</div>
+      </div>
+      ${d.slots.map(s => `
+        <div class="slot-row">
+          <div class="slot-badge">${s.time}</div>
+          <div>
+            <div class="route-text">${s.route}</div>
+            ${s.note ? `<div class="note-text">💡 ${s.note}</div>` : ""}
+            ${s.tickets ? s.tickets.map(t => `<span class="ticket-chip">🎟️ ${t}</span>`).join("") : ""}
+          </div>
+        </div>
+      `).join("")}
+    </div>
+  `).join("");
+}
+window.setDay = (d) => { selectedDay = d; renderItinerary(); };
+
+function renderWeather() {
+  document.getElementById("weatherZones").innerHTML = zones.map(z => `
+    <div class="card">
+      <h3>${z.title}</h3>
+      <div class="temp-pill">${z.temp}</div>
+      <p style="font-size:14px; color:#3A3F45;">${z.desc}</p>
+    </div>
+  `).join("");
+
+  document.getElementById("gearChecklist").innerHTML = gears.map((g, i) => `
+    <label><input type="checkbox" id="gear-${i}"> <span>${g}</span></label>
+  `).join("");
+
+  document.getElementById("dailyWearList").innerHTML = tripData.map(d => `
+    <div class="card">
+      <div class="day-header" style="border-bottom:none; padding-bottom:0; margin-bottom:10px;">
+        <div class="day-header-left">
+          ${calBadgeHTML(d)}
+          <div class="day-title-group">
+            <span class="day-sub">${d.day} ・ 週${d.weekday}</span>
+            <h3 style="margin-bottom:0;">${d.region} 穿搭建議</h3>
+          </div>
+        </div>
+      </div>
+      <div class="wear-box">
+        <div class="wear-col"><strong>🧑 成人穿搭</strong>${d.adultWear}</div>
+        <div class="wear-col"><strong>🧒 兒童穿搭</strong>${d.kidWear}</div>
+      </div>
+    </div>
+  `).join("");
+}
+
+function renderTransit() {
+  document.getElementById("transitTable").innerHTML = transits.map(t => `
+    <tr>
+      <td><strong>${t.day}</strong></td>
+      <td>${t.route}</td>
+      <td>${t.line}</td>
+      <td>${t.price}</td>
+    </tr>
+  `).join("");
+}
+
+let selectedOverviewDay = "ALL";
+function renderOverview() {
+  const pills = document.getElementById("overviewPills");
+  pills.innerHTML = `<button class="day-pill ${selectedOverviewDay === 'ALL' ? 'active' : ''}" onclick="setOverviewDay('ALL')">全部 10 天動線</button>` +
+    tripData.map(d => `<button class="day-pill ${selectedOverviewDay === d.day ? 'active' : ''}" onclick="setOverviewDay('${d.day}')">${d.day}</button>`).join("");
+
+  const filtered = selectedOverviewDay === "ALL" ? tripData : tripData.filter(d => d.day === selectedOverviewDay);
+  document.getElementById("overviewList").innerHTML = filtered.map(d => `
+    <div class="day-card">
+      <div class="day-header">
+        <div class="day-header-left">
+          ${calBadgeHTML(d)}
+          <div class="day-title-group">
+            <span class="day-sub">${d.day} ・ 週${d.weekday}</span>
+            <div class="day-title">【${d.region}】</div>
+          </div>
+        </div>
+        <div class="hotel-tag">終點：${d.hotel}</div>
+      </div>
+      <div class="flow-chain">
+        ${d.flow.map((node, idx) => {
+          const cls = idx === 0 ? "flow-node start" : (idx === d.flow.length - 1 ? "flow-node hotel" : "flow-node");
+          return `<span class="${cls}">${idx === 0 ? "🚩 " : (idx === d.flow.length - 1 ? "🏨 " : "")}${node}</span>` +
+                 (idx < d.flow.length - 1 ? `<span class="flow-arrow">➜</span>` : "");
+        }).join("")}
+      </div>
+      <a class="map-link" href="${d.mapQuery}" target="_blank" rel="noopener">📍 在 Google Maps 開啟當日完整路線</a>
+    </div>
+  `).join("");
+}
+window.setOverviewDay = (d) => { selectedOverviewDay = d; renderOverview(); };
+
+document.querySelectorAll(".tab-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+    btn.classList.add("active");
+    document.getElementById("sec-" + btn.dataset.tab).classList.add("active");
+  });
+});
+
+document.getElementById("toggleMemo").addEventListener("click", () => {
+  document.getElementById("memoDrawer").classList.toggle("open");
+});
+
+renderItinerary();
+renderWeather();
+renderTransit();
+renderOverview();
+</script>
+</body>
+</html>
