@@ -61,6 +61,8 @@
   .memo-box { background: var(--bg); padding: 12px 14px; border-radius: 10px; border: 1px solid var(--border); }
   .memo-box h4 { color: var(--indigo); font-size: 14px; margin-bottom: 6px; }
   .memo-box ul { padding-left: 18px; font-size: 13px; color: #3A3F45; }
+  .memo-box a { color: var(--indigo); text-decoration: none; border-bottom: 1px dashed var(--indigo-light); }
+  .memo-box a:hover { color: var(--amber); border-bottom-color: var(--amber); }
 
   nav.main-tabs {
     position: sticky; top: 0; z-index: 50; background: rgba(248, 245, 238, 0.95);
@@ -97,7 +99,6 @@
   .day-header-left {
     display: flex; align-items: center; gap: 14px;
   }
-  /* 依附圖樣式設計的日曆日期徽章 */
   .cal-badge {
     display: flex; flex-direction: column; align-items: center; justify-content: center;
     min-width: 58px; padding: 6px 10px; border-radius: 10px;
@@ -118,8 +119,11 @@
 
   .hotel-tag {
     background: var(--pine-soft); color: var(--pine); padding: 4px 12px;
-    border-radius: 999px; font-size: 13px; font-weight: 600;
+    border-radius: 999px; font-size: 13px; font-weight: 600; text-decoration: none;
+    display: inline-flex; align-items: center; gap: 4px; transition: 0.15s;
   }
+  .hotel-tag:hover { background: #D4EAE0; }
+
   .slot-row {
     display: grid; grid-template-columns: 64px 1fr; gap: 12px; padding: 10px 0;
     border-bottom: 1px solid #F3EFE6;
@@ -130,6 +134,17 @@
     border-radius: 8px; text-align: center; padding: 4px 0; height: fit-content;
   }
   .route-text { font-size: 15px; font-weight: 600; color: var(--text); }
+  .gmap-place {
+    color: var(--indigo); text-decoration: none;
+    border-bottom: 1.5px solid rgba(46, 82, 128, 0.35);
+    padding: 0 2px; border-radius: 3px; transition: 0.15s;
+  }
+  .gmap-place:hover {
+    background: #EBF3FA; color: var(--amber); border-bottom-color: var(--amber);
+  }
+  .gmap-place::after {
+    content: " 📍"; font-size: 11px; opacity: 0.8;
+  }
   .note-text { font-size: 13px; color: var(--amber); margin-top: 4px; font-weight: 500; }
   .ticket-chip {
     display: inline-block; background: var(--amber-soft); color: #9C4E0C;
@@ -158,18 +173,29 @@
   table { width: 100%; border-collapse: collapse; font-size: 14px; }
   th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; }
   th { background: var(--card-soft); color: var(--indigo); font-weight: 700; }
+  td a { color: var(--indigo); text-decoration: none; border-bottom: 1px dashed var(--indigo-light); }
+  td a:hover { color: var(--amber); border-bottom-color: var(--amber); }
 
   .flow-chain { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 12px 0; }
   .flow-node {
     background: var(--bg); border: 1px solid var(--border); padding: 6px 12px;
-    border-radius: 10px; font-size: 13px; font-weight: 600;
+    border-radius: 10px; font-size: 13px; font-weight: 600; text-decoration: none;
+    color: var(--text); transition: 0.15s; display: inline-flex; align-items: center; gap: 3px;
   }
+  .flow-node:hover { border-color: var(--amber); color: var(--amber); background: var(--amber-soft); }
   .flow-node.start { background: #EBF3FA; border-color: #B8D0E8; color: var(--indigo); }
+  .flow-node.start:hover { background: #DCEAF7; color: var(--indigo); }
   .flow-node.hotel { background: var(--pine-soft); border-color: #B7DEC9; color: var(--pine); }
+  .flow-node.hotel:hover { background: #D4EAE0; color: var(--pine); }
   .flow-arrow { color: var(--amber); font-weight: 700; }
   .map-link {
     display: inline-block; margin-top: 8px; font-size: 13px; color: var(--indigo);
     text-decoration: none; font-weight: 600; background: #EBF3FA; padding: 6px 12px; border-radius: 8px;
+  }
+  .map-link:hover { background: #DCEAF7; }
+  .hint-banner {
+    font-size: 12.5px; color: var(--muted); background: var(--card-soft);
+    padding: 8px 14px; border-radius: 10px; margin-bottom: 14px;
   }
 </style>
 </head>
@@ -181,7 +207,7 @@
       <div>
         <div class="badge">2026.12.23 (三) — 2027.01.01 (五) ・ 10天9夜</div>
         <h1>關西冬日家庭手札｜神戶・大阪・京都・和歌山</h1>
-        <p class="subtitle">鐵道周遊 × 南紀自駕 × 跨年煙火</p>
+        <p class="subtitle">鐵道周遊 × 南紀自駕 × 跨年煙火 ・ 所有景點與飯店皆可點擊開啟 Google Maps</p>
       </div>
     </div>
     <div class="controls-bar">
@@ -193,24 +219,24 @@
         <div class="memo-box">
           <h4>🎟️ 預估票券與自駕總覽</h4>
           <ul>
-            <li>麵包超人博物館：¥2,000 / 人（共 ¥4,000）</li>
-            <li>布引香草園＋纜車：成人 ¥3,300 / 兒童 ¥1,650</li>
-            <li>摩耶山纜車來回：成人 ¥1,560（共 ¥3,120）</li>
-            <li>Osaka Sky Vista：成人 ¥2,000 / 兒童 ¥1,000</li>
-            <li>和歌山城：成人 ¥410（公園外圍免費）</li>
-            <li>冒險大世界：成人 ¥5,300 / 兒童 ¥3,300</li>
+            <li><a href="https://www.google.com/maps/search/?api=1&query=Kobe+Anpanman+Children's+Museum+%26+Mall" target="_blank" rel="noopener">麵包超人博物館</a>：¥2,000 / 人（共 ¥4,000）</li>
+            <li><a href="https://www.google.com/maps/search/?api=1&query=Kobe+Nunobiki+Herb+Gardens" target="_blank" rel="noopener">布引香草園</a>＋纜車：成人 ¥3,300 / 兒童 ¥1,650</li>
+            <li><a href="https://www.google.com/maps/search/?api=1&query=Maya+View+Line+Kobe" target="_blank" rel="noopener">摩耶山纜車</a>來回：成人 ¥1,560（共 ¥3,120）</li>
+            <li><a href="https://www.google.com/maps/search/?api=1&query=Osaka+Sky+Vista" target="_blank" rel="noopener">Osaka Sky Vista</a>：成人 ¥2,000 / 兒童 ¥1,000</li>
+            <li><a href="https://www.google.com/maps/search/?api=1&query=Wakayama+Castle" target="_blank" rel="noopener">和歌山城</a>：成人 ¥410（公園外圍免費）</li>
+            <li><a href="https://www.google.com/maps/search/?api=1&query=Adventure+World+Shirahama+Wakayama" target="_blank" rel="noopener">冒險大世界</a>：成人 ¥5,300 / 兒童 ¥3,300</li>
             <li>自駕租車 (12/29–1/1)：¥30,420｜eSIM 10日：$786/人</li>
           </ul>
         </div>
         <div class="memo-box">
           <h4>🏨 9晚住宿清單</h4>
           <ul>
-            <li>12/23–12/24：神戶美利堅公園東方酒店（¥56,304）</li>
-            <li>12/25–12/27：住一新今宮 3（$9,250 已預付 ✅）</li>
-            <li>12/28：和歌山格蘭比亞酒店（¥14,000）</li>
-            <li>12/29：TAOYA那智勝浦（¥99,684）</li>
-            <li>12/30：白浜の宿 醍醐（$6,892 已預付 ✅）</li>
-            <li>12/31：和歌山格蘭比亞酒店（¥19,700）</li>
+            <li>12/23–12/24：<a href="https://www.google.com/maps/search/?api=1&query=Kobe+Meriken+Park+Oriental+Hotel" target="_blank" rel="noopener">神戶美利堅公園東方酒店</a>（¥56,304）</li>
+            <li>12/25–12/27：<a href="https://www.google.com/maps/search/?api=1&query=Shin-Imamiya+Osaka" target="_blank" rel="noopener">住一新今宮 3</a>（$9,250 已預付 ✅）</li>
+            <li>12/28：<a href="https://www.google.com/maps/search/?api=1&query=Hotel+Granvia+Wakayama" target="_blank" rel="noopener">和歌山格蘭比亞酒店</a>（¥14,000）</li>
+            <li>12/29：<a href="https://www.google.com/maps/search/?api=1&query=TAOYA+Nachikatsuura" target="_blank" rel="noopener">TAOYA那智勝浦</a>（¥99,684）</li>
+            <li>12/30：<a href="https://www.google.com/maps/search/?api=1&query=Shirahama+no+Yado+Daigo" target="_blank" rel="noopener">白浜の宿 醍醐</a>（$6,892 已預付 ✅）</li>
+            <li>12/31：<a href="https://www.google.com/maps/search/?api=1&query=Hotel+Granvia+Wakayama" target="_blank" rel="noopener">和歌山格蘭比亞酒店</a>（¥19,700）</li>
           </ul>
         </div>
         <div class="memo-box">
@@ -238,6 +264,7 @@
 <main class="container">
   <!-- 1. 每日行程 -->
   <section class="section active" id="sec-itinerary">
+    <div class="hint-banner">💡 提示：行程中的<strong>景點名稱</strong>、<strong>住宿標籤</strong>與<strong>行程總覽節點</strong>皆已連結 Google Maps，點擊即可直接開啟定位或導航。</div>
     <div class="day-pills" id="dayPills"></div>
     <div id="itineraryList"></div>
   </section>
@@ -273,10 +300,10 @@
     <div class="card">
       <h3>🚗 Day 7 – Day 10 南紀和歌山自駕資訊</h3>
       <ul style="padding-left:20px; font-size:14px; line-height:1.8;">
-        <li><strong>取車地點：</strong>12/29 早上 Nippon Rent-a-Car JR Wakayama Station（和歌山站前）</li>
+        <li><strong>取車地點：</strong>12/29 早上 <a href="https://www.google.com/maps/search/?api=1&query=Nippon+Rent-A-Car+JR+Wakayama+Station" target="_blank" rel="noopener" style="color:var(--indigo);font-weight:600;">Nippon Rent-a-Car JR Wakayama Station（和歌山站前）📍</a></li>
         <li><strong>租金費用：</strong>4日合計 ¥30,420（建議加購 NOC 營業損失補償與 ETC 卡）</li>
         <li><strong>高速公路：</strong>阪和自動車道・紀勢自動車道（白濱～周參見南段免費區間，過路費約 ¥1,500–¥2,500）</li>
-        <li><strong>停車提醒：</strong>千疊敷、三段壁、橋杭岩、大門坂多為免費停車場；白良濱與那智山周邊停車場約 ¥500–¥1,000/次。</li>
+        <li><strong>停車提醒：</strong><a href="https://www.google.com/maps/search/?api=1&query=Senjojiki+Shirahama" target="_blank" rel="noopener" style="color:var(--indigo);">千疊敷</a>、<a href="https://www.google.com/maps/search/?api=1&query=Sandanbeki+Cliffs" target="_blank" rel="noopener" style="color:var(--indigo);">三段壁</a>、<a href="https://www.google.com/maps/search/?api=1&query=Hashigui-iwa+Rocks" target="_blank" rel="noopener" style="color:var(--indigo);">橋杭岩</a>、<a href="https://www.google.com/maps/search/?api=1&query=Daimonzaka+Kumano+Kodo" target="_blank" rel="noopener" style="color:var(--indigo);">大門坂</a>多為免費停車場；<a href="https://www.google.com/maps/search/?api=1&query=Shirarahama+Beach" target="_blank" rel="noopener" style="color:var(--indigo);">白良濱</a>與<a href="https://www.google.com/maps/search/?api=1&query=Kumano+Nachi+Taisha" target="_blank" rel="noopener" style="color:var(--indigo);">那智山</a>周邊停車場約 ¥500–¥1,000/次。</li>
       </ul>
     </div>
   </section>
@@ -289,133 +316,336 @@
 </main>
 
 <script>
+const gmapUrl = (q) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
+const placeLink = (label, query) =>
+  `<a class="gmap-place" href="${gmapUrl(query || label)}" target="_blank" rel="noopener">${label}</a>`;
+
 const tripData = [
   {
     day: "Day 1", month: "DEC", dayNum: "23", weekday: "三", region: "神戶", zone: "kobe",
     hotel: "神戶美利堅公園東方酒店",
+    hotelQuery: "Kobe Meriken Park Oriental Hotel",
     slots: [
-      { time: "下午", route: "09:40起飛✈️ (07:40前到桃機T1) ► 13:10抵達關西機場 ► 飯店 check in ► 元町商店街", note: "建議搭乘神戶高速船或利木津巴士前往三宮，再轉接駁車至飯店。" },
-      { time: "晚上", route: "神戶臨海樂園 umie（聖誕市集） ► 飯店休息", note: "聖誕市集營業至 21:00，港邊海風較強。" }
+      {
+        time: "下午",
+        route: `09:40起飛✈️ (07:40前到${placeLink("桃園機場 T1", "Taiwan Taoyuan International Airport Terminal 1")}) ► 13:10抵達${placeLink("關西機場", "Kansai International Airport")} ► 飯店 check in ► ${placeLink("元町商店街", "Motomachi Shopping Street Kobe")}`,
+        note: "建議搭乘神戶高速船或利木津巴士前往三宮，再轉接駁車至飯店。"
+      },
+      {
+        time: "晚上",
+        route: `${placeLink("神戶臨海樂園 umie（聖誕市集）", "Kobe Harborland umie")} ► 飯店休息`,
+        note: "聖誕市集營業至 21:00，港邊海風較強。"
+      }
     ],
     adultWear: "發熱衣＋針織毛衣＋防風長版羽絨外套、長褲、好走運動鞋",
     kidWear: "保暖內搭衣＋刷毛大學T＋連帽防風羽絨外套、毛帽、防滑球鞋",
-    flow: ["桃園機場 T1", "關西機場 KIX", "神戶美利堅公園東方酒店(放行李)", "元町商店街", "神戶臨海樂園 umie 聖誕市集", "神戶美利堅公園東方酒店"],
+    flow: [
+      { label: "桃園機場 T1", q: "Taiwan Taoyuan International Airport Terminal 1" },
+      { label: "關西機場 KIX", q: "Kansai International Airport" },
+      { label: "神戶美利堅公園東方酒店(放行李)", q: "Kobe Meriken Park Oriental Hotel" },
+      { label: "元町商店街", q: "Motomachi Shopping Street Kobe" },
+      { label: "神戶臨海樂園 umie 聖誕市集", q: "Kobe Harborland umie" },
+      { label: "神戶美利堅公園東方酒店", q: "Kobe Meriken Park Oriental Hotel" }
+    ],
     mapQuery: "https://www.google.com/maps/dir/Kansai+International+Airport/Kobe+Meriken+Park+Oriental+Hotel/Motomachi+Shopping+Street+Kobe/Kobe+Harborland+umie/Kobe+Meriken+Park+Oriental+Hotel"
   },
   {
     day: "Day 2", month: "DEC", dayNum: "24", weekday: "四", region: "神戶", zone: "kobe",
     hotel: "神戶美利堅公園東方酒店",
+    hotelQuery: "Kobe Meriken Park Oriental Hotel",
     slots: [
-      { time: "早上", route: "麵包超人兒童博物館 ► 北野異人館", note: "麵包超人 10:00 營業；北野異人館約 09:00–17:00", tickets: ["麵包超人 ¥2,000/人"] },
-      { time: "下午", route: "KITANO Cafe CREDO（午餐） ► 摩耶山", note: "KITANO 營業至 18:00；摩耶山末班返程纜車 17:30（務必留意時間）", tickets: ["摩耶山纜車 成人¥1,560"] },
-      { time: "晚上", route: "布引香草園（聖誕市集） ► 飯店休息", note: "布引香草園夜間延長開放至 20:00，山頂氣溫低", tickets: ["香草園＋纜車 成人¥3,300 / 兒童¥1,650"] }
+      {
+        time: "早上",
+        route: `${placeLink("麵包超人兒童博物館", "Kobe Anpanman Children's Museum & Mall")} ► ${placeLink("北野異人館", "Kitano Ijinkan-gai Kobe")}`,
+        note: "麵包超人 10:00 營業；北野異人館約 09:00–17:00",
+        tickets: ["麵包超人 ¥2,000/人"]
+      },
+      {
+        time: "下午",
+        route: `${placeLink("KITANO Cafe CREDO（午餐）", "KITANO Cafe CREDO Kobe")} ► ${placeLink("摩耶山", "Mount Maya Kobe")}`,
+        note: "KITANO 營業至 18:00；摩耶山末班返程纜車 17:30（務必留意時間）",
+        tickets: ["摩耶山纜車 成人¥1,560"]
+      },
+      {
+        time: "晚上",
+        route: `${placeLink("布引香草園（聖誕市集）", "Kobe Nunobiki Herb Gardens")} ► 飯店休息`,
+        note: "布引香草園夜間延長開放至 20:00，山頂氣溫低",
+        tickets: ["香草園＋纜車 成人¥3,300 / 兒童¥1,650"]
+      }
     ],
     adultWear: "厚發熱衣＋高領毛衣＋厚羽絨外套、圍巾、手套（摩耶山與香草園夜晚極冷）",
     kidWear: "加絨內搭＋刷毛外套＋厚羽絨、毛帽、圍脖、暖暖包（放口袋）",
-    flow: ["神戶美利堅公園東方酒店", "神戶麵包超人兒童博物館", "北野異人館街", "KITANO Cafe CREDO", "摩耶山掬星台", "神戶布引香草園", "神戶美利堅公園東方酒店"],
+    flow: [
+      { label: "神戶美利堅公園東方酒店", q: "Kobe Meriken Park Oriental Hotel" },
+      { label: "神戶麵包超人兒童博物館", q: "Kobe Anpanman Children's Museum & Mall" },
+      { label: "北野異人館街", q: "Kitano Ijinkan-gai Kobe" },
+      { label: "KITANO Cafe CREDO", q: "KITANO Cafe CREDO Kobe" },
+      { label: "摩耶山掬星台", q: "Kikuseidai Observatory Mount Maya" },
+      { label: "神戶布引香草園", q: "Kobe Nunobiki Herb Gardens" },
+      { label: "神戶美利堅公園東方酒店", q: "Kobe Meriken Park Oriental Hotel" }
+    ],
     mapQuery: "https://www.google.com/maps/dir/Kobe+Meriken+Park+Oriental+Hotel/Kobe+Anpanman+Children's+Museum+%26+Mall/Kitano+Ijinkan-gai/Maya+Cable+Station/Kobe+Nunobiki+Herb+Gardens/Kobe+Meriken+Park+Oriental+Hotel"
   },
   {
     day: "Day 3", month: "DEC", dayNum: "25", weekday: "五", region: "大阪", zone: "keihan",
     hotel: "住一新今宮 3",
+    hotelQuery: "Shin-Imamiya Station Osaka",
     slots: [
-      { time: "早上", route: "美利堅公園 (BE KOBE) ► 移動至大阪飯店 check in ► 大阪寶可夢中心（大丸梅田）", note: "退房後搭阪神／JR 前往大阪" },
-      { time: "下午", route: "Osaka Sky Vista（觀光巴士） ► 淀屋橋 ► 中央公會堂", note: "淀屋橋 16:30 等御堂筋點燈；中央公會堂 17:30 光雕秀", tickets: ["Sky Vista 成人¥2,000 / 兒童¥1,000"] },
-      { time: "晚上", route: "光之市集（なにわ橋） ► 返回住一新今宮 3", note: "光之市集 16:00–22:00（河畔拍照、吃點心）" }
+      {
+        time: "早上",
+        route: `${placeLink("美利堅公園 (BE KOBE)", "BE KOBE Meriken Park")} ► 移動至大阪飯店 check in ► ${placeLink("大阪寶可夢中心（大丸梅田）", "Pokemon Center Osaka Daimaru Umeda")}`,
+        note: "退房後搭阪神／JR 前往大阪"
+      },
+      {
+        time: "下午",
+        route: `${placeLink("Osaka Sky Vista（觀光巴士）", "Osaka Sky Vista")} ► ${placeLink("淀屋橋", "Yodoyabashi Osaka")} ► ${placeLink("中央公會堂", "Osaka City Central Public Hall")}`,
+        note: "淀屋橋 16:30 等御堂筋點燈；中央公會堂 17:30 光雕秀",
+        tickets: ["Sky Vista 成人¥2,000 / 兒童¥1,000"]
+      },
+      {
+        time: "晚上",
+        route: `${placeLink("光之市集（なにわ橋）", "Naniwabashi Bridge Osaka")} ► 返回${placeLink("住一新今宮 3", "Shin-Imamiya Station Osaka")}`,
+        note: "光之市集 16:00–22:00（河畔拍照、吃點心）"
+      }
     ],
     adultWear: "發熱衣＋大學T或毛衣＋中長版大衣／羽絨（雙層觀光巴士吹風需戴帽）",
     kidWear: "內搭衣＋刷毛上衣＋防風羽絨外套、毛帽（敞篷巴士風大）",
-    flow: ["神戶美利堅公園東方酒店", "美利堅公園 BE KOBE", "住一新今宮 3(寄放行李)", "大阪寶可夢中心(大丸梅田)", "JR大阪站 Osaka Sky Vista", "淀屋橋・大阪市中央公會堂", "中之島光之市集", "住一新今宮 3"],
+    flow: [
+      { label: "神戶美利堅公園東方酒店", q: "Kobe Meriken Park Oriental Hotel" },
+      { label: "美利堅公園 BE KOBE", q: "BE KOBE Meriken Park" },
+      { label: "住一新今宮 3(寄放行李)", q: "Shin-Imamiya Station Osaka" },
+      { label: "大阪寶可夢中心(大丸梅田)", q: "Pokemon Center Osaka Daimaru Umeda" },
+      { label: "JR大阪站 Osaka Sky Vista", q: "JR Osaka Station" },
+      { label: "淀屋橋・大阪市中央公會堂", q: "Osaka City Central Public Hall" },
+      { label: "中之島光之市集", q: "Naniwabashi Bridge Osaka" },
+      { label: "住一新今宮 3", q: "Shin-Imamiya Station Osaka" }
+    ],
     mapQuery: "https://www.google.com/maps/dir/Kobe+Meriken+Park+Oriental+Hotel/BE+KOBE/Shin-Imamiya+Station/Pokemon+Center+Osaka/Yodoyabashi+Station/Osaka+City+Central+Public+Hall/Shin-Imamiya+Station"
   },
   {
     day: "Day 4", month: "DEC", dayNum: "26", weekday: "六", region: "宇治 & 大阪", zone: "keihan",
     hotel: "住一新今宮 3",
+    hotelQuery: "Shin-Imamiya Station Osaka",
     slots: [
-      { time: "早上", route: "住一新今宮 3 出發 ► 宇治平等院表參道", note: "表參道店家多為 10:00–17:00 營業，可品嚐抹茶甜點" },
-      { time: "下午", route: "返回大阪 ► 通天閣 ► 新世界商店街", note: "通天閣 09:00–21:45；新世界商店街 10:00–22:00" },
-      { time: "晚上", route: "阿倍野 HARUKAS 300 展望台 ► 返回住一新今宮 3", note: "欣賞大阪夜景" }
+      {
+        time: "早上",
+        route: `${placeLink("住一新今宮 3", "Shin-Imamiya Station Osaka")} 出發 ► ${placeLink("宇治平等院表參道", "Byodoin Omotesando Uji")}`,
+        note: "表參道店家多為 10:00–17:00 營業，可品嚐抹茶甜點"
+      },
+      {
+        time: "下午",
+        route: `返回大阪 ► ${placeLink("通天閣", "Tsutenkaku Osaka")} ► ${placeLink("新世界商店街", "Shinsekai Market Osaka")}`,
+        note: "通天閣 09:00–21:45；新世界商店街 10:00–22:00"
+      },
+      {
+        time: "晚上",
+        route: `${placeLink("阿倍野 HARUKAS 300 展望台", "Abeno Harukas Osaka")} ► 返回${placeLink("住一新今宮 3", "Shin-Imamiya Station Osaka")}`,
+        note: "欣賞大阪夜景"
+      }
     ],
     adultWear: "洋蔥式穿搭：發熱衣＋毛衣＋好穿脫外套（室內商場與展望台暖氣強）",
     kidWear: "薄長袖發熱衣＋針織衫＋輕暖羽絨外套、舒適運動鞋",
-    flow: ["住一新今宮 3", "宇治平等院表參道", "通天閣", "新世界商店街", "阿倍野 HARUKAS", "住一新今宮 3"],
+    flow: [
+      { label: "住一新今宮 3", q: "Shin-Imamiya Station Osaka" },
+      { label: "宇治平等院表參道", q: "Byodoin Omotesando Uji" },
+      { label: "通天閣", q: "Tsutenkaku Osaka" },
+      { label: "新世界商店街", q: "Shinsekai Market Osaka" },
+      { label: "阿倍野 HARUKAS", q: "Abeno Harukas Osaka" },
+      { label: "住一新今宮 3", q: "Shin-Imamiya Station Osaka" }
+    ],
     mapQuery: "https://www.google.com/maps/dir/Shin-Imamiya+Station/Byodoin+Omotesando/Tsutenkaku/Shinsekai+Market/Abeno+Harukas/Shin-Imamiya+Station"
   },
   {
     day: "Day 5", month: "DEC", dayNum: "27", weekday: "日", region: "京都 & 大阪", zone: "keihan",
     hotel: "住一新今宮 3",
+    hotelQuery: "Shin-Imamiya Station Osaka",
     slots: [
-      { time: "早上", route: "住一新今宮 3 出發 ► 嵐山渡月橋 ► 嵐山竹林小徑", note: "嵐山晨間較涼，建議早點出門避開人潮" },
-      { time: "下午", route: "京都寶可夢中心 ► 心齋橋（大阪寶可夢中心 DX）", note: "備註提醒：若搭乘夜間觀光巴士 18:00 JR大阪站發車（17:50前集合）" },
-      { time: "晚上", route: "MEGA 唐吉訶德 新世界店 ► 返回住一新今宮 3", note: "MEGA 新世界營業至 05:00，適合補齊藥妝與小物" }
+      {
+        time: "早上",
+        route: `${placeLink("住一新今宮 3", "Shin-Imamiya Station Osaka")} 出發 ► ${placeLink("嵐山渡月橋", "Togetsukyo Bridge Arashiyama")} ► ${placeLink("嵐山竹林小徑", "Arashiyama Bamboo Grove")}`,
+        note: "嵐山晨間較涼，建議早點出門避開人潮"
+      },
+      {
+        time: "下午",
+        route: `${placeLink("京都寶可夢中心", "Pokemon Center Kyoto")} ► ${placeLink("心齋橋（大阪寶可夢中心 DX）", "Pokemon Center Osaka DX Shinsaibashi")}`,
+        note: "備註提醒：若搭乘夜間觀光巴士 18:00 JR大阪站發車（17:50前集合）"
+      },
+      {
+        time: "晚上",
+        route: `${placeLink("MEGA 唐吉訶德 新世界店", "MEGA Don Quijote Shinsekai")} ► 返回${placeLink("住一新今宮 3", "Shin-Imamiya Station Osaka")}`,
+        note: "MEGA 新世界營業至 05:00，適合補齊藥妝與小物"
+      }
     ],
     adultWear: "發熱衣＋厚針織＋防風外套、圍巾（嵐山河畔體感較市區低 2–3°C）",
     kidWear: "保暖內搭＋刷毛長袖＋羽絨外套、毛帽、好走球鞋",
-    flow: ["住一新今宮 3", "嵐山渡月橋", "嵐山竹林小徑", "京都寶可夢中心", "心齋橋 大阪寶可夢中心DX", "MEGA唐吉訶德 新世界店", "住一新今宮 3"],
+    flow: [
+      { label: "住一新今宮 3", q: "Shin-Imamiya Station Osaka" },
+      { label: "嵐山渡月橋", q: "Togetsukyo Bridge Arashiyama" },
+      { label: "嵐山竹林小徑", q: "Arashiyama Bamboo Grove" },
+      { label: "京都寶可夢中心", q: "Pokemon Center Kyoto" },
+      { label: "心齋橋 大阪寶可夢中心DX", q: "Pokemon Center Osaka DX Shinsaibashi" },
+      { label: "MEGA唐吉訶德 新世界店", q: "MEGA Don Quijote Shinsekai" },
+      { label: "住一新今宮 3", q: "Shin-Imamiya Station Osaka" }
+    ],
     mapQuery: "https://www.google.com/maps/dir/Shin-Imamiya+Station/Togetsukyo+Bridge/Arashiyama+Bamboo+Forest/Pokemon+Center+Kyoto/Pokemon+Center+Osaka+DX/MEGA+Don+Quijote+Shinsekai/Shin-Imamiya+Station"
   },
   {
     day: "Day 6", month: "DEC", dayNum: "28", weekday: "一", region: "和歌山", zone: "wakayama",
     hotel: "和歌山格蘭比亞酒店",
+    hotelQuery: "Hotel Granvia Wakayama",
     slots: [
-      { time: "早上", route: "新今宮搭南海電鐵/JR ► 和歌山格蘭比亞酒店寄放行李 ► 和歌山城", note: "和歌山城天守閣 09:00–17:30（公園外圍免費）", tickets: ["和歌山城 成人¥410"] },
-      { time: "下午", route: "雜賀崎漁港（Suhanef 14-1 咖啡）", note: "Suhanef 14-1 營業至 23:00，日落海景極美" },
-      { time: "晚上", route: "返回和歌山站周邊晚餐 ► 入住和歌山格蘭比亞酒店", note: "隔日早上於 JR 和歌山站取車" }
+      {
+        time: "早上",
+        route: `新今宮搭南海電鐵/JR ► ${placeLink("和歌山格蘭比亞酒店", "Hotel Granvia Wakayama")} 寄放行李 ► ${placeLink("和歌山城", "Wakayama Castle")}`,
+        note: "和歌山城天守閣 09:00–17:30（公園外圍免費）",
+        tickets: ["和歌山城 成人¥410"]
+      },
+      {
+        time: "下午",
+        route: `${placeLink("雜賀崎漁港（Suhanef 14-1 咖啡）", "Suhanef 14-1 Saikazaki Wakayama")}`,
+        note: "Suhanef 14-1 營業至 23:00，日落海景極美"
+      },
+      {
+        time: "晚上",
+        route: `返回和歌山站周邊晚餐 ► 入住${placeLink("和歌山格蘭比亞酒店", "Hotel Granvia Wakayama")}`,
+        note: "隔日早上於 JR 和歌山站取車"
+      }
     ],
     adultWear: "發熱衣＋毛衣＋防風大衣（雜賀崎漁港傍晚海風較涼）",
     kidWear: "內搭衣＋厚棉T＋防風連帽外套、長褲",
-    flow: ["住一新今宮 3", "和歌山格蘭比亞酒店", "和歌山城", "雜賀崎 Suhanef 14-1", "和歌山格蘭比亞酒店"],
+    flow: [
+      { label: "住一新今宮 3", q: "Shin-Imamiya Station Osaka" },
+      { label: "和歌山格蘭比亞酒店", q: "Hotel Granvia Wakayama" },
+      { label: "和歌山城", q: "Wakayama Castle" },
+      { label: "雜賀崎 Suhanef 14-1", q: "Suhanef 14-1 Saikazaki Wakayama" },
+      { label: "和歌山格蘭比亞酒店", q: "Hotel Granvia Wakayama" }
+    ],
     mapQuery: "https://www.google.com/maps/dir/Shin-Imamiya+Station/Hotel+Granvia+Wakayama/Wakayama+Castle/Saikazaki/Hotel+Granvia+Wakayama"
   },
   {
     day: "Day 7", month: "DEC", dayNum: "29", weekday: "二", region: "和歌山（自駕）", zone: "wakayama",
     hotel: "TAOYA那智勝浦",
+    hotelQuery: "TAOYA Nachikatsuura",
     slots: [
-      { time: "早上", route: "JR和歌山站 Nippon Rent-a-Car 取車 ► 千疊敷 ► 三段壁 ► 円月島", note: "沿紀勢自動車道南下白濱海岸線", tickets: ["自駕租車 4日¥30,420"] },
-      { time: "下午", route: "橋杭岩 ► 白良濱海灘", note: "視車程順序可先逛白良濱海灘再沿國道42號往串本橋杭岩至那智勝浦" },
-      { time: "晚上", route: "入住 TAOYA 那智勝浦（溫泉一泊二食）", note: "享受海景露天溫泉與晚餐" }
+      {
+        time: "早上",
+        route: `${placeLink("JR和歌山站 Nippon Rent-a-Car", "Nippon Rent-A-Car JR Wakayama Station")} 取車 ► ${placeLink("千疊敷", "Senjojiki Shirahama")} ► ${placeLink("三段壁", "Sandanbeki Cliffs Shirahama")} ► ${placeLink("円月島", "Engetsu Island Shirahama")}`,
+        note: "沿紀勢自動車道南下白濱海岸線",
+        tickets: ["自駕租車 4日¥30,420"]
+      },
+      {
+        time: "下午",
+        route: `${placeLink("橋杭岩", "Hashigui-iwa Rocks Kushimoto")} ► ${placeLink("白良濱海灘", "Shirarahama Beach Shirahama")}`,
+        note: "視車程順序可先逛白良濱海灘再沿國道42號往串本橋杭岩至那智勝浦"
+      },
+      {
+        time: "晚上",
+        route: `入住 ${placeLink("TAOYA 那智勝浦", "TAOYA Nachikatsuura")}（溫泉一泊二食）`,
+        note: "享受海景露天溫泉與晚餐"
+      }
     ],
     adultWear: "輕便毛衣＋防風羽絨外套（海蝕平台海風大，穿抓地力佳的平底鞋）",
     kidWear: "發熱內搭＋刷毛衛衣＋防風外套、防滑運動鞋（岩石區牽好小朋友）",
-    flow: ["Nippon Rent-a-Car JR和歌山站", "千疊敷", "三段壁", "円月島", "白良濱海灘", "橋杭岩", "TAOYA那智勝浦"],
+    flow: [
+      { label: "Nippon Rent-a-Car JR和歌山站", q: "Nippon Rent-A-Car JR Wakayama Station" },
+      { label: "千疊敷", q: "Senjojiki Shirahama" },
+      { label: "三段壁", q: "Sandanbeki Cliffs Shirahama" },
+      { label: "円月島", q: "Engetsu Island Shirahama" },
+      { label: "白良濱海灘", q: "Shirarahama Beach Shirahama" },
+      { label: "橋杭岩", q: "Hashigui-iwa Rocks Kushimoto" },
+      { label: "TAOYA那智勝浦", q: "TAOYA Nachikatsuura" }
+    ],
     mapQuery: "https://www.google.com/maps/dir/JR+Wakayama+Station/Senjojiki/Sandanbeki+Cliffs/Engetsu+Island/Shirarahama+Beach/Hashigui-iwa+Rocks/TAOYA+Nachikatsuura"
   },
   {
     day: "Day 8", month: "DEC", dayNum: "30", weekday: "三", region: "和歌山（自駕）", zone: "wakayama",
     hotel: "白浜の宿 醍醐",
+    hotelQuery: "Shirahama no Yado Daigo",
     slots: [
-      { time: "早上", route: "TAOYA那智勝浦出發 ► 熊野古道（大門坂 & 青岸渡寺）", note: "古道石階較多，建議穿著好走的運動鞋" },
-      { time: "下午", route: "熊野那智大社 & 那智瀑布 ► 驅車返回白濱", note: "瀑布水氣涼爽，拍照注意路面濕滑" },
-      { time: "晚上", route: "入住 白浜の宿 醍醐", note: "白濱溫泉鄉放鬆休息" }
+      {
+        time: "早上",
+        route: `${placeLink("TAOYA那智勝浦", "TAOYA Nachikatsuura")} 出發 ► 熊野古道（${placeLink("大門坂", "Daimonzaka Kumano Kodo")} & ${placeLink("青岸渡寺", "Seiganto-ji Temple Nachi")}）`,
+        note: "古道石階較多，建議穿著好走的運動鞋"
+      },
+      {
+        time: "下午",
+        route: `${placeLink("熊野那智大社", "Kumano Nachi Taisha")} & ${placeLink("那智瀑布", "Nachi Falls Wakayama")} ► 驅車返回白濱`,
+        note: "瀑布水氣涼爽，拍照注意路面濕滑"
+      },
+      {
+        time: "晚上",
+        route: `入住 ${placeLink("白浜の宿 醍醐", "Shirahama no Yado Daigo")}`,
+        note: "白濱溫泉鄉放鬆休息"
+      }
     ],
     adultWear: "吸濕排汗發熱衣＋針織衫＋輕量防風羽絨外套、防滑健行/運動鞋",
     kidWear: "排汗內搭＋厚長袖＋輕羽絨外套、防滑球鞋（走石階方便活動）",
-    flow: ["TAOYA那智勝浦", "熊野古道 大門坂", "青岸渡寺", "熊野那智大社", "那智瀑布", "白浜の宿 醍醐"],
+    flow: [
+      { label: "TAOYA那智勝浦", q: "TAOYA Nachikatsuura" },
+      { label: "熊野古道 大門坂", q: "Daimonzaka Kumano Kodo" },
+      { label: "青岸渡寺", q: "Seiganto-ji Temple Nachi" },
+      { label: "熊野那智大社", q: "Kumano Nachi Taisha" },
+      { label: "那智瀑布", q: "Nachi Falls Wakayama" },
+      { label: "白浜の宿 醍醐", q: "Shirahama no Yado Daigo" }
+    ],
     mapQuery: "https://www.google.com/maps/dir/TAOYA+Nachikatsuura/Daimonzaka/Seiganto-ji+Temple/Kumano+Nachi+Taisha/Nachi+Falls/Shirahama+no+Yado+Daigo"
   },
   {
     day: "Day 9", month: "DEC", dayNum: "31", weekday: "四", region: "和歌山（跨年）", zone: "wakayama",
     hotel: "和歌山格蘭比亞酒店",
+    hotelQuery: "Hotel Granvia Wakayama",
     slots: [
-      { time: "早上", route: "白浜の宿 醍醐出發 ► 動物遊樂園 冒險大世界", note: "營業時間 10:00–17:00，看熊貓與海洋動物表演", tickets: ["冒險大世界 成人¥5,300 / 兒童¥3,300"] },
-      { time: "下午", route: "北上前往 和歌山遊艇城（Porto Europa）", note: "一般時段 10:00–17:00，歐風港灣園區拍照" },
-      { time: "晚上", route: "和歌山遊艇城跨年煙火活動 ► 返回和歌山格蘭比亞酒店", note: "跨年夜晚海邊氣溫低，務必備齊暖暖包與毛帽" }
+      {
+        time: "早上",
+        route: `${placeLink("白浜の宿 醍醐", "Shirahama no Yado Daigo")} 出發 ► 動物遊樂園 ${placeLink("冒險大世界", "Adventure World Shirahama Wakayama")}`,
+        note: "營業時間 10:00–17:00，看熊貓與海洋動物表演",
+        tickets: ["冒險大世界 成人¥5,300 / 兒童¥3,300"]
+      },
+      {
+        time: "下午",
+        route: `北上前往 ${placeLink("和歌山遊艇城（Porto Europa）", "Wakayama Marina City Porto Europa")}`,
+        note: "一般時段 10:00–17:00，歐風港灣園區拍照"
+      },
+      {
+        time: "晚上",
+        route: `${placeLink("和歌山遊艇城", "Wakayama Marina City")} 跨年煙火活動 ► 返回${placeLink("和歌山格蘭比亞酒店", "Hotel Granvia Wakayama")}`,
+        note: "跨年夜晚海邊氣溫低，務必備齊暖暖包與毛帽"
+      }
     ],
     adultWear: "厚發熱衣＋毛衣＋長版厚羽絨外套、圍巾、手套、毛帽",
     kidWear: "厚保暖內搭＋刷毛衣＋厚羽絨外套、毛帽、圍脖、暖暖包",
-    flow: ["白浜の宿 醍醐", "冒險大世界 Adventure World", "和歌山遊艇城 Marina City", "和歌山格蘭比亞酒店"],
+    flow: [
+      { label: "白浜の宿 醍醐", q: "Shirahama no Yado Daigo" },
+      { label: "冒險大世界 Adventure World", q: "Adventure World Shirahama Wakayama" },
+      { label: "和歌山遊艇城 Marina City", q: "Wakayama Marina City" },
+      { label: "和歌山格蘭比亞酒店", q: "Hotel Granvia Wakayama" }
+    ],
     mapQuery: "https://www.google.com/maps/dir/Shirahama+no+Yado+Daigo/Adventure+World+Wakayama/Wakayama+Marina+City/Hotel+Granvia+Wakayama"
   },
   {
     day: "Day 10", month: "JAN", dayNum: "01", weekday: "五", region: "Happy Ending", zone: "keihan",
     hotel: "溫暖的家 🇹🇼",
+    hotelQuery: "Taiwan Taoyuan International Airport Terminal 1",
     slots: [
-      { time: "早上", route: "整理行李退房 ► JR和歌山站還車", note: "預留 30 分鐘辦理還車與檢查" },
-      { time: "下午", route: "前往關西機場 (11:55前抵達) ► 14:55起飛✈️ ► 17:15抵達桃園機場 T1 ► 回家", note: "1/1 新年假期建議提早出門以免塞車" }
+      {
+        time: "早上",
+        route: `整理行李退房 ► ${placeLink("JR和歌山站", "JR Wakayama Station")} 還車`,
+        note: "預留 30 分鐘辦理還車與檢查"
+      },
+      {
+        time: "下午",
+        route: `前往${placeLink("關西機場", "Kansai International Airport")} (11:55前抵達) ► 14:55起飛✈️ ► 17:15抵達${placeLink("桃園機場 T1", "Taiwan Taoyuan International Airport Terminal 1")} ► 回家`,
+        note: "1/1 新年假期建議提早出門以免塞車"
+      }
     ],
     adultWear: "方便穿脫的針織衫＋大衣（上機後可收納外套）",
     kidWear: "舒適棉質長袖＋輕羽絨外套（方便機上休息）",
-    flow: ["和歌山格蘭比亞酒店", "Nippon Rent-a-Car JR和歌山站還車", "關西機場 KIX", "桃園機場 T1"],
+    flow: [
+      { label: "和歌山格蘭比亞酒店", q: "Hotel Granvia Wakayama" },
+      { label: "Nippon Rent-a-Car JR和歌山站還車", q: "Nippon Rent-A-Car JR Wakayama Station" },
+      { label: "關西機場 KIX", q: "Kansai International Airport" },
+      { label: "桃園機場 T1", q: "Taiwan Taoyuan International Airport Terminal 1" }
+    ],
     mapQuery: "https://www.google.com/maps/dir/Hotel+Granvia+Wakayama/JR+Wakayama+Station/Kansai+International+Airport"
   }
 ];
@@ -446,12 +676,12 @@ const gears = [
 ];
 
 const transits = [
-  { day: "Day 1", route: "關西機場 ➔ 神戶三宮 ➔ 飯店", line: "神戶高速船 Bay Shuttle（海上アクセスターミナル）＋接駁巴士／計程車", price: "船票 成人 ¥1,880 / 兒童 ¥940（外國旅客常有優惠價）" },
-  { day: "Day 2", route: "三宮 ➔ 麵包超人 ➔ 北野 ➔ 摩耶山 ➔ 香草園", line: "神戶市營巴士 18 系統＋摩耶 View Line 纜車＋神戶布引索道", price: "巴士 ¥230 / 兒童 ¥120｜纜車套票見備忘" },
-  { day: "Day 3", route: "神戶元町/三宮 ➔ 大阪新今宮 ➔ 梅田/淀屋橋", line: "阪神本線／JR神戶線 ➔ 大阪環狀線 ➔ Osaka Metro 御堂筋線", price: "神戶→大阪 約 ¥410–¥420 / 兒童 ¥210｜地鐵 ¥190–¥240" },
-  { day: "Day 4", route: "新今宮 ➔ 京阪宇治 ➔ 通天閣/天王寺", line: "Osaka Metro 堺筋線／御堂筋線 ➔ 京阪本線（中書島轉宇治線）", price: "單程約 ¥640–¥720 / 兒童 ¥320–¥360" },
-  { day: "Day 5", route: "新今宮 ➔ 京都嵐山 ➔ 河原町 ➔ 心齋橋", line: "JR／阪急電鐵（桂站轉嵐山線）➔ 阪急京都線 ➔ 御堂筋線", price: "單程約 ¥650–¥780 / 兒童 ¥330–¥390" },
-  { day: "Day 6", route: "新今宮 ➔ 和歌山站 ➔ 和歌山城/雜賀崎", line: "南海電鐵特急／JR阪和線 ➔ 和歌山巴士（雜賀崎循環線）", price: "南海/JR 約 ¥920–¥970 / 兒童 ¥460–¥490" }
+  { day: "Day 1", route: `${placeLink("關西機場", "Kansai International Airport")} ➔ ${placeLink("神戶三宮", "Sannomiya Station Kobe")} ➔ 飯店`, line: "神戶高速船 Bay Shuttle（海上アクセスターミナル）＋接駁巴士／計程車", price: "船票 成人 ¥1,880 / 兒童 ¥940（外國旅客常有優惠價）" },
+  { day: "Day 2", route: `三宮 ➔ ${placeLink("麵包超人", "Kobe Anpanman Children's Museum & Mall")} ➔ ${placeLink("北野", "Kitano Ijinkan-gai Kobe")} ➔ ${placeLink("摩耶山", "Mount Maya Kobe")} ➔ ${placeLink("香草園", "Kobe Nunobiki Herb Gardens")}`, line: "神戶市營巴士 18 系統＋摩耶 View Line 纜車＋神戶布引索道", price: "巴士 ¥230 / 兒童 ¥120｜纜車套票見備忘" },
+  { day: "Day 3", route: `神戶元町/三宮 ➔ ${placeLink("大阪新今宮", "Shin-Imamiya Station Osaka")} ➔ ${placeLink("梅田", "Umeda Osaka")}/${placeLink("淀屋橋", "Yodoyabashi Osaka")}`, line: "阪神本線／JR神戶線 ➔ 大阪環狀線 ➔ Osaka Metro 御堂筋線", price: "神戶→大阪 約 ¥410–¥420 / 兒童 ¥210｜地鐵 ¥190–¥240" },
+  { day: "Day 4", route: `新今宮 ➔ ${placeLink("京阪宇治", "Uji Station Kyoto")} ➔ ${placeLink("通天閣", "Tsutenkaku Osaka")}/天王寺`, line: "Osaka Metro 堺筋線／御堂筋線 ➔ 京阪本線（中書島轉宇治線）", price: "單程約 ¥640–¥720 / 兒童 ¥320–¥360" },
+  { day: "Day 5", route: `新今宮 ➔ ${placeLink("京都嵐山", "Arashiyama Kyoto")} ➔ 河原町 ➔ ${placeLink("心齋橋", "Shinsaibashi Osaka")}`, line: "JR／阪急電鐵（桂站轉嵐山線）➔ 阪急京都線 ➔ 御堂筋線", price: "單程約 ¥650–¥780 / 兒童 ¥330–¥390" },
+  { day: "Day 6", route: `新今宮 ➔ ${placeLink("和歌山站", "JR Wakayama Station")} ➔ ${placeLink("和歌山城", "Wakayama Castle")}/${placeLink("雜賀崎", "Saikazaki Wakayama")}`, line: "南海電鐵特急／JR阪和線 ➔ 和歌山巴士（雜賀崎循環線）", price: "南海/JR 約 ¥920–¥970 / 兒童 ¥460–¥490" }
 ];
 
 let selectedDay = "ALL";
@@ -472,7 +702,7 @@ function renderItinerary() {
             <div class="day-title">【${d.region}】</div>
           </div>
         </div>
-        <div class="hotel-tag">🏨 ${d.hotel}</div>
+        <a class="hotel-tag" href="${gmapUrl(d.hotelQuery)}" target="_blank" rel="noopener">🏨 ${d.hotel} 📍</a>
       </div>
       ${d.slots.map(s => `
         <div class="slot-row">
@@ -549,12 +779,15 @@ function renderOverview() {
             <div class="day-title">【${d.region}】</div>
           </div>
         </div>
-        <div class="hotel-tag">終點：${d.hotel}</div>
+        <a class="hotel-tag" href="${gmapUrl(d.hotelQuery)}" target="_blank" rel="noopener">終點：${d.hotel} 📍</a>
       </div>
       <div class="flow-chain">
         ${d.flow.map((node, idx) => {
+          const isObj = typeof node === "object";
+          const label = isObj ? node.label : node;
+          const q = isObj ? node.q : node;
           const cls = idx === 0 ? "flow-node start" : (idx === d.flow.length - 1 ? "flow-node hotel" : "flow-node");
-          return `<span class="${cls}">${idx === 0 ? "🚩 " : (idx === d.flow.length - 1 ? "🏨 " : "")}${node}</span>` +
+          return `<a class="${cls}" href="${gmapUrl(q)}" target="_blank" rel="noopener">${idx === 0 ? "🚩 " : (idx === d.flow.length - 1 ? "🏨 " : "")}${label} 📍</a>` +
                  (idx < d.flow.length - 1 ? `<span class="flow-arrow">➜</span>` : "");
         }).join("")}
       </div>
